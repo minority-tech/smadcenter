@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMADCENTER</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(
+        135deg,
+        #4facfe,
+        #00f2fe,
+        #43e97b,
+        #38f9d7
+    );
+    background-size:400% 400%;
+    animation:bgmove 15s ease infinite;
+    color:white;
+    overflow-x:hidden;
+}
+
+@keyframes bgmove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+nav{
+    position:sticky;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 25px;
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(10px);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    font-weight:bold;
+}
+
+.section{
+    display:none;
+    padding:40px 20px;
+    min-height:90vh;
+}
+
+.active{
+    display:block;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    text-shadow:0 0 15px rgba(255,255,255,.7);
+}
+
+.card{
+    background:rgba(255,255,255,.15);
+    padding:20px;
+    border-radius:20px;
+    margin:15px;
+    backdrop-filter:blur(8px);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.float{
+    position:fixed;
+    font-size:2rem;
+    animation:float 12s linear infinite;
+    opacity:.5;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+.chatbox{
+    height:250px;
+    overflow:auto;
+    background:rgba(0,0,0,.2);
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+input,button{
+    padding:10px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    cursor:pointer;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="float" style="left:10%">🎓</div>
+<div class="float" style="left:30%;animation-duration:15s">📚</div>
+<div class="float" style="left:60%;animation-duration:18s">🏫</div>
+<div class="float" style="left:85%;animation-duration:10s">⭐</div>
+
+<nav>
+<div><strong>🏫 SMADCENTER</strong></div>
+
+<div>
+<a href="#" onclick="showSection('home')">🏠 houseeeee</a>
+<a href="#" onclick="showSection('social')">🌐 eeeeeeeeeeeeeeeeeee</a>
+<a href="#" onclick="showSection('memories')">📸 picture?????</a>
+</div>
+</nav>
+
+<section id="home" class="section active">
+<div class="hero">
+<h1>HUMAIRAH CENGEK</h1>
+<p>u poopy head</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>📢 Announcements</h2>
+<p>Science Fair this Friday!</p>
+<p>Library open until 6 PM.</p>
+</div>
+
+<div class="card">
+<h2>🎉 Events</h2>
+<p>Sports Day</p>
+<p>Graduation Ceremony</p>
+<p>Robotics Competition</p>
+</div>
+
+<div class="card">
+<h2>🏆 Achievements</h2>
+<p>National Robotics Champions</p>
+<p>Debate Team Winners</p>
+</div>
+</div>
+</section>
+
+<section id="social" class="section">
+<h1>🌐 Social Globe</h1>
+
+<div class="card">
+<h2>💬 School Discussion</h2>
+
+<div class="chatbox" id="chatbox">
+<p><b>Aiman:</b> Anyone understands Chapter 5 Physics?</p>
+<p><b>Sarah:</b> I can help after school.</p>
+</div>
+
+<input id="msg" placeholder="Type a message...">
+<button onclick="sendMsg()">Send 🚀</button>
+</div>
+</section>
+
+<section id="memories" class="section">
+<h1>📸 School Memories</h1>
+
+<div class="card">
+<h2>🕒 School Timeline</h2>
+<p>2024 - New STEM Lab Opened</p>
+<p>2025 - Robotics Champions</p>
+<p>2026 - SMADCENTER Launched</p>
+</div>
+</section>
+
+<script>
+function showSection(id){
+    document.querySelectorAll('.section')
+    .forEach(s => s.classList.remove('active'));
+
+    document.getElementById(id)
+    .classList.add('active');
+}
+
+function sendMsg(){
+    let msg = document.getElementById('msg').value.trim();
+
+    if(!msg) return;
+
+    let box = document.getElementById('chatbox');
+
+    box.innerHTML += `<p><b>You:</b> ${msg}</p>`;
+
+    document.getElementById('msg').value = '';
